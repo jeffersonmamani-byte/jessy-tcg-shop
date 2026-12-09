@@ -37,7 +37,6 @@
     };
   </script>
   <style>
-    /* Efecto carmesí y carbón acorde al logo oficial de Jessy TCG SHOP */
     .holo-border {
       background: linear-gradient(135deg, #E31B23 0%, #2A2A2E 45%, #9E0F15 100%);
     }
@@ -49,21 +48,10 @@
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
     }
-    /* Scrollbar personalizado */
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #121214;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #2A2A2E;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #E31B23;
-    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #121214; }
+    ::-webkit-scrollbar-thumb { background: #2A2A2E; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #E31B23; }
   </style>
 </head>
 <body class="bg-[#121214] text-white font-sans antialiased selection:bg-[#E31B23] selection:text-white overflow-x-hidden">
@@ -84,11 +72,8 @@
         <a href="https://wa.me/51965125206" target="_blank" rel="noopener noreferrer" class="hidden md:inline-flex items-center gap-1.5 text-white hover:text-[#E31B23] font-semibold transition">
           <i class="fa-brands fa-whatsapp text-emerald-400"></i> +51 965 125 206
         </a>
-        <button onclick="openConfigModal()" class="text-neutral-400 hover:text-white transition flex items-center gap-1.5 underline decoration-dotted">
-          <i class="fa-solid fa-gear"></i> Configurar WSP
-        </button>
-        <button id="owner-mode-btn" onclick="toggleOwnerMode()" class="text-neutral-400 hover:text-[#E31B23] transition flex items-center gap-1.5 font-semibold">
-          <i class="fa-solid fa-lock"></i> <span id="owner-mode-label">Modo Dueña</span>
+        <button onclick="loadCatalogFromSheet(true)" class="text-neutral-400 hover:text-white transition flex items-center gap-1.5 underline decoration-dotted">
+          <i class="fa-solid fa-rotate"></i> Actualizar Catálogo
         </button>
       </div>
     </div>
@@ -103,30 +88,24 @@
         <div class="relative w-14 h-14 flex items-center justify-center rounded-2xl bg-gradient-to-br from-[#E31B23] to-[#9E0F15] p-[2px] shadow-lg shadow-[#E31B23]/30 group-hover:scale-105 transition-transform">
           <div class="w-full h-full bg-[#121214] rounded-[14px] flex items-center justify-center relative overflow-hidden">
             <img
-              src="Logo 1_2.jfif"
+              src="Logo 1.jfif"
               alt="Logo Oficial Jessy TCG SHOP"
               class="store-logo-img w-full h-full object-contain bg-[#121214]"
               onerror="handleLogoLoadError(this)"
             />
             <div class="store-logo-fallback hidden w-full h-full items-center justify-center p-0.5">
               <svg viewBox="0 0 160 160" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <!-- Anillos circulares rojo y negro -->
                 <circle cx="80" cy="70" r="56" fill="none" stroke="#E31B23" stroke-width="4.5"/>
                 <circle cx="80" cy="70" r="50" fill="#141416" stroke="#8C0D12" stroke-width="2"/>
-                <!-- Pokebola de fondo dividida en rojo y blanco -->
                 <path d="M36 74 A44 44 0 0 1 124 74 L97 74 A17 17 0 0 0 63 74 Z" fill="#D9161E"/>
                 <path d="M36 82 L63 82 A17 17 0 0 0 97 82 L124 82 A44 44 0 0 1 36 82 Z" fill="#F3F4F6"/>
                 <rect x="34" y="74" width="92" height="8" fill="#121214"/>
                 <circle cx="80" cy="78" r="14" fill="#121214" stroke="#E31B23" stroke-width="2"/>
                 <circle cx="80" cy="78" r="7" fill="#FFFFFF"/>
-                <!-- Cabellera larga y ondulada hacia la derecha -->
                 <path d="M68 20 C88 12, 122 26, 126 60 C129 84, 115 102, 95 108 L86 92 C98 84, 104 68, 99 52 C95 39, 82 32, 70 30 C64 29, 62 23, 68 20 Z" fill="#17171A" stroke="#E31B23" stroke-width="2.2"/>
                 <path d="M84 26 C103 28, 118 46, 116 72 C115 86, 107 96, 97 101" fill="none" stroke="#3A3A40" stroke-width="2.2" stroke-linecap="round"/>
-                <!-- Silueta de cabeza, cuello y torso -->
                 <path d="M66 24 C76 23, 84 31, 83 42 C82 48, 78 52, 75 55 L76 64 L96 74 L100 108 L52 108 L60 76 L67 62 C63 57, 61 50, 62 42 C63 34, 61 27, 66 24 Z" fill="#121214" stroke="#2D2D32" stroke-width="1.5"/>
-                <!-- Letra J en el pecho -->
                 <path d="M72 77 L87 77 L83 94 C82 99, 77 101, 71 99 L73 94 C76 95, 78 94, 79 91 L81 83 L71 83 Z" fill="#FFFFFF" stroke="#E31B23" stroke-width="2.2" stroke-linejoin="round"/>
-                <!-- Mano y abanico de cartas a la izquierda -->
                 <g transform="translate(46, 52) rotate(-24)">
                   <rect x="0" y="6" width="18" height="26" rx="2.5" fill="#1D1D22" stroke="#E5E7EB" stroke-width="1.5"/>
                   <rect x="6" y="3" width="18" height="26" rx="2.5" fill="#1D1D22" stroke="#E5E7EB" stroke-width="1.5"/>
@@ -136,12 +115,9 @@
                   <circle cx="22" cy="14" r="2.2" fill="#FFFFFF"/>
                 </g>
                 <path d="M56 76 L63 68 L69 72 L64 82 Z" fill="#18181C" stroke="#E31B23" stroke-width="1.5"/>
-                <!-- Punta inferior del escudo -->
                 <polygon points="62,118 98,118 80,143" fill="#121214" stroke="#E31B23" stroke-width="3" stroke-linejoin="round"/>
-                <!-- Cinta principal JESSY -->
                 <polygon points="14,104 146,92 138,120 22,132" fill="#121214" stroke="#E31B23" stroke-width="3" stroke-linejoin="round"/>
                 <text x="80" y="117" text-anchor="middle" fill="#FFFFFF" stroke="#9E0F15" stroke-width="0.9" font-family="Space Grotesk, Inter, sans-serif" font-weight="800" font-size="22" letter-spacing="1.2" transform="rotate(-4.8 80 117)">JESSY</text>
-                <!-- Cinta inferior TCG SHOP -->
                 <polygon points="34,126 126,117 122,135 38,144" fill="#9E0F15" stroke="#121214" stroke-width="2" stroke-linejoin="round"/>
                 <text x="80" y="136" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="800" font-size="11" letter-spacing="1.5" transform="rotate(-4.8 80 136)">TCG SHOP</text>
               </svg>
@@ -172,14 +148,12 @@
           <span>+51 965 125 206</span>
         </button>
 
-        <!-- Botón Carrito de Consulta -->
         <button onclick="toggleCart(true)" aria-label="Abrir carrito de consulta" class="relative inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#1B1B1E] hover:bg-[#232327] border border-[#2A2A2E] text-white text-sm font-semibold transition shadow-sm">
           <i class="fa-solid fa-bag-shopping text-[#E31B23]"></i>
           <span class="hidden sm:inline">Mi Pedido</span>
           <span id="cart-badge" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full bg-[#E31B23] text-white text-xs font-extrabold">0</span>
         </button>
 
-        <!-- Botón Menú Móvil -->
         <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Abrir menú" class="md:hidden p-2.5 rounded-xl bg-[#1B1B1E] border border-[#2A2A2E] text-neutral-200 hover:text-white">
           <i class="fa-solid fa-bars text-lg"></i>
         </button>
@@ -195,7 +169,7 @@
     </div>
   </header>
 
-  <!-- 1. SECCIÓN QUIÉNES SOMOS (OCULTA POR DEFECTO, SE ABRE AL HACER CLIC) -->
+  <!-- 1. SECCIÓN QUIÉNES SOMOS -->
   <section id="quienes-somos" class="hidden relative overflow-hidden py-12 sm:py-16 bg-[#1B1B1E] border-b border-[#2A2A2E]">
     <div class="pointer-events-none absolute -top-24 left-1/4 w-96 h-96 bg-[#E31B23]/10 rounded-full blur-3xl"></div>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -205,15 +179,13 @@
         </button>
       </div>
       <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-        
-        <!-- Tarjeta Visual Marca con Logo Oficial Protagonista -->
         <div class="lg:col-span-5">
           <div class="rounded-3xl bg-[#121214] border border-[#2A2A2E] p-6 sm:p-7 space-y-5 relative overflow-hidden shadow-2xl">
             <div class="flex flex-col items-center text-center space-y-3.5">
               <div class="w-full max-w-[260px] aspect-square rounded-3xl bg-gradient-to-br from-[#E31B23] via-[#2A2A2E] to-[#9E0F15] p-[2.5px] shadow-2xl shadow-[#E31B23]/25">
                 <div class="w-full h-full bg-[#121214] rounded-[22px] flex items-center justify-center overflow-hidden p-2">
                   <img
-                    src="Logo 1_3.jfif"
+                    src="Logo 1.jfif"
                     alt="Emblema Oficial Jessy TCG SHOP"
                     class="store-logo-img w-full h-full object-contain rounded-2xl"
                     onerror="handleLogoLoadError(this)"
@@ -227,24 +199,9 @@
                       <rect x="34" y="74" width="92" height="8" fill="#121214"/>
                       <circle cx="80" cy="78" r="14" fill="#121214" stroke="#E31B23" stroke-width="2"/>
                       <circle cx="80" cy="78" r="7" fill="#FFFFFF"/>
-                      <path d="M68 20 C88 12, 122 26, 126 60 C129 84, 115 102, 95 108 L86 92 C98 84, 104 68, 99 52 C95 39, 82 32, 70 30 C64 29, 62 23, 68 20 Z" fill="#17171A" stroke="#E31B23" stroke-width="2.2"/>
-                      <path d="M84 26 C103 28, 118 46, 116 72 C115 86, 107 96, 97 101" fill="none" stroke="#3A3A40" stroke-width="2.2" stroke-linecap="round"/>
-                      <path d="M66 24 C76 23, 84 31, 83 42 C82 48, 78 52, 75 55 L76 64 L96 74 L100 108 L52 108 L60 76 L67 62 C63 57, 61 50, 62 42 C63 34, 61 27, 66 24 Z" fill="#121214" stroke="#2D2D32" stroke-width="1.5"/>
-                      <path d="M72 77 L87 77 L83 94 C82 99, 77 101, 71 99 L73 94 C76 95, 78 94, 79 91 L81 83 L71 83 Z" fill="#FFFFFF" stroke="#E31B23" stroke-width="2.2" stroke-linejoin="round"/>
-                      <g transform="translate(46, 52) rotate(-24)">
-                        <rect x="0" y="6" width="18" height="26" rx="2.5" fill="#1D1D22" stroke="#E5E7EB" stroke-width="1.5"/>
-                        <rect x="6" y="3" width="18" height="26" rx="2.5" fill="#1D1D22" stroke="#E5E7EB" stroke-width="1.5"/>
-                        <rect x="12" y="0" width="20" height="28" rx="2.5" fill="#141417" stroke="#FFFFFF" stroke-width="1.8"/>
-                        <circle cx="22" cy="14" r="6" fill="none" stroke="#FFFFFF" stroke-width="1.4"/>
-                        <line x1="16" y1="14" x2="28" y2="14" stroke="#FFFFFF" stroke-width="1.3"/>
-                        <circle cx="22" cy="14" r="2.2" fill="#FFFFFF"/>
-                      </g>
-                      <path d="M56 76 L63 68 L69 72 L64 82 Z" fill="#18181C" stroke="#E31B23" stroke-width="1.5"/>
                       <polygon points="62,118 98,118 80,143" fill="#121214" stroke="#E31B23" stroke-width="3" stroke-linejoin="round"/>
                       <polygon points="14,104 146,92 138,120 22,132" fill="#121214" stroke="#E31B23" stroke-width="3" stroke-linejoin="round"/>
-                      <text x="80" y="117" text-anchor="middle" fill="#FFFFFF" stroke="#9E0F15" stroke-width="0.9" font-family="Space Grotesk, Inter, sans-serif" font-weight="800" font-size="22" letter-spacing="1.2" transform="rotate(-4.8 80 117)">JESSY</text>
-                      <polygon points="34,126 126,117 122,135 38,144" fill="#9E0F15" stroke="#121214" stroke-width="2" stroke-linejoin="round"/>
-                      <text x="80" y="136" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="800" font-size="11" letter-spacing="1.5" transform="rotate(-4.8 80 136)">TCG SHOP</text>
+                      <text x="80" y="117" text-anchor="middle" fill="#FFFFFF" font-family="Space Grotesk, Inter, sans-serif" font-weight="800" font-size="22" transform="rotate(-4.8 80 117)">JESSY</text>
                     </svg>
                   </div>
                 </div>
@@ -252,18 +209,7 @@
               <div>
                 <span class="text-[11px] font-bold uppercase tracking-wider text-[#E31B23]">Tienda Oficial</span>
                 <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-white leading-tight">JESSY TCG SHOP</h1>
-                <p class="text-xs text-neutral-400">Lima, Perú • Envíos a todo el país</p>
-              </div>
-
-              <!-- Control para subir logo visible SOLO en Modo Dueña -->
-              <div id="owner-logo-controls" class="hidden w-full pt-2 border-t border-[#2A2A2E] flex flex-wrap items-center justify-center gap-2">
-                <label for="owner-logo-file-input" class="cursor-pointer px-3 py-1.5 rounded-xl bg-[#E31B23] hover:bg-[#9E0F15] text-white text-[11px] font-bold inline-flex items-center gap-1.5 transition">
-                  <i class="fa-solid fa-image"></i> Subir Logo (Solo Dueña)
-                </label>
-                <button type="button" onclick="resetOfficialLogo()" class="px-3 py-1.5 rounded-xl bg-[#1B1B1E] hover:bg-[#232327] border border-[#2A2A2E] text-neutral-300 text-[11px] font-semibold transition">
-                  Restaurar Base
-                </button>
-                <input type="file" id="owner-logo-file-input" accept="image/*" class="hidden" onchange="handleOwnerLogoUpload(event)" />
+                <p class="text-xs text-neutral-400">Magdalena del Mar, Lima • Envíos a todo el Perú</p>
               </div>
             </div>
 
@@ -280,7 +226,6 @@
           </div>
         </div>
 
-        <!-- Texto y Pilares -->
         <div class="lg:col-span-7 space-y-5">
           <div>
             <span class="text-[#E31B23] font-bold text-xs uppercase tracking-wider">Quiénes Somos</span>
@@ -321,7 +266,6 @@
             </button>
           </div>
         </div>
-
       </div>
     </div>
   </section>
@@ -338,7 +282,7 @@
           </p>
         </div>
 
-        <!-- Filtro de Idioma: Español e Inglés -->
+        <!-- Filtro de Idioma -->
         <div class="flex flex-wrap items-center gap-2">
           <button type="button" data-lang="ALL" onclick="setLanguageFilter('ALL')" class="lang-btn px-3.5 py-2 rounded-xl bg-[#E31B23] text-white text-xs font-extrabold transition">
             Todos
@@ -368,15 +312,10 @@
 
       <!-- Contador de productos -->
       <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-neutral-400">
-        <span>Mostrando <strong id="product-count" class="text-white">0</strong> productos</span>
-        <div class="flex items-center gap-4">
-          <span id="owner-status-badge" class="hidden px-2.5 py-1 rounded-lg bg-[#E31B23]/20 border border-[#E31B23] text-white font-bold">
-            <i class="fa-solid fa-unlock text-[#E31B23]"></i> Edición activa (Solo Dueña)
-          </span>
-          <button type="button" onclick="resetFilters()" class="text-[#E31B23] hover:underline font-semibold">
-            Limpiar búsqueda
-          </button>
-        </div>
+        <span>Mostrando <strong id="product-count" class="text-white">0</strong> productos <span id="sync-status" class="ml-2 text-emerald-400"></span></span>
+        <button type="button" onclick="resetFilters()" class="text-[#E31B23] hover:underline font-semibold">
+          Limpiar búsqueda
+        </button>
       </div>
 
       <!-- Grid de Productos -->
@@ -406,14 +345,12 @@
   <!-- 3. SECCIÓN ENVÍOS Y PAGOS -->
   <section id="envios-pagos" class="py-14 sm:py-20 bg-[#1B1B1E] border-t border-[#2A2A2E]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-      
       <div class="text-center max-w-2xl mx-auto space-y-2">
         <span class="text-[#E31B23] font-bold text-xs uppercase tracking-wider">Fácil y Seguro</span>
         <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Envíos y Pagos</h2>
         <p class="text-sm sm:text-base text-neutral-400">Elige tus productos, confirma stock por WhatsApp y recibe tu pedido con Boleta Electrónica.</p>
       </div>
 
-      <!-- 3 Pasos -->
       <div class="grid md:grid-cols-3 gap-6">
         <div class="p-6 rounded-3xl bg-[#121214] border border-[#2A2A2E]">
           <span class="w-9 h-9 rounded-xl bg-[#E31B23] text-white font-extrabold text-sm flex items-center justify-center mb-4">1</span>
@@ -434,7 +371,6 @@
         </div>
       </div>
 
-      <!-- Métodos de Pago y Envíos -->
       <div class="grid md:grid-cols-3 gap-6">
         <div class="p-6 rounded-3xl bg-[#121214] border border-[#2A2A2E] space-y-2">
           <div class="w-10 h-10 rounded-xl bg-[#E31B23]/15 text-[#E31B23] flex items-center justify-center mb-2">
@@ -450,9 +386,9 @@
           <div class="w-10 h-10 rounded-xl bg-[#E31B23]/15 text-[#E31B23] flex items-center justify-center mb-2">
             <i class="fa-solid fa-motorcycle"></i>
           </div>
-          <h3 class="font-display font-bold text-base text-white">Envíos en Lima</h3>
+          <h3 class="font-display font-bold text-base text-white">Envíos en Lima y Tienda</h3>
           <p class="text-xs text-neutral-400 leading-relaxed">
-            Delivery motorizado programado (24h a 48h) o envío express el mismo día según distrito. También coordinamos puntos de entrega céntricos.
+            Delivery motorizado programado (24h a 48h), envío express o recojo en tienda en <strong class="text-white">Jirón Castilla 679 Local 302, Magdalena del Mar</strong>.
           </p>
         </div>
 
@@ -466,7 +402,6 @@
           </p>
         </div>
       </div>
-
     </div>
   </section>
 
@@ -475,45 +410,13 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-[#2A2A2E]">
         
-        <!-- Marca con Logo Oficial -->
         <div class="space-y-4">
           <div class="flex items-center gap-3">
             <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-[#E31B23] to-[#9E0F15] p-[1.5px] shrink-0 overflow-hidden shadow-md shadow-[#E31B23]/20">
               <div class="w-full h-full bg-[#121214] rounded-[10px] overflow-hidden flex items-center justify-center">
-                <img
-                  src="Logo 1_2.jfif"
-                  alt="Logo Jessy TCG SHOP"
-                  class="store-logo-img w-full h-full object-contain"
-                  onerror="handleLogoLoadError(this)"
-                />
+                <img src="Logo 1.jfif" alt="Logo Jessy TCG SHOP" class="store-logo-img w-full h-full object-contain" onerror="handleLogoLoadError(this)" />
                 <div class="store-logo-fallback hidden w-full h-full items-center justify-center p-0.5">
-                  <svg viewBox="0 0 160 160" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <circle cx="80" cy="70" r="56" fill="none" stroke="#E31B23" stroke-width="4.5"/>
-                    <circle cx="80" cy="70" r="50" fill="#141416" stroke="#8C0D12" stroke-width="2"/>
-                    <path d="M36 74 A44 44 0 0 1 124 74 L97 74 A17 17 0 0 0 63 74 Z" fill="#D9161E"/>
-                    <path d="M36 82 L63 82 A17 17 0 0 0 97 82 L124 82 A44 44 0 0 1 36 82 Z" fill="#F3F4F6"/>
-                    <rect x="34" y="74" width="92" height="8" fill="#121214"/>
-                    <circle cx="80" cy="78" r="14" fill="#121214" stroke="#E31B23" stroke-width="2"/>
-                    <circle cx="80" cy="78" r="7" fill="#FFFFFF"/>
-                    <path d="M68 20 C88 12, 122 26, 126 60 C129 84, 115 102, 95 108 L86 92 C98 84, 104 68, 99 52 C95 39, 82 32, 70 30 C64 29, 62 23, 68 20 Z" fill="#17171A" stroke="#E31B23" stroke-width="2.2"/>
-                    <path d="M84 26 C103 28, 118 46, 116 72 C115 86, 107 96, 97 101" fill="none" stroke="#3A3A40" stroke-width="2.2" stroke-linecap="round"/>
-                    <path d="M66 24 C76 23, 84 31, 83 42 C82 48, 78 52, 75 55 L76 64 L96 74 L100 108 L52 108 L60 76 L67 62 C63 57, 61 50, 62 42 C63 34, 61 27, 66 24 Z" fill="#121214" stroke="#2D2D32" stroke-width="1.5"/>
-                    <path d="M72 77 L87 77 L83 94 C82 99, 77 101, 71 99 L73 94 C76 95, 78 94, 79 91 L81 83 L71 83 Z" fill="#FFFFFF" stroke="#E31B23" stroke-width="2.2" stroke-linejoin="round"/>
-                    <g transform="translate(46, 52) rotate(-24)">
-                      <rect x="0" y="6" width="18" height="26" rx="2.5" fill="#1D1D22" stroke="#E5E7EB" stroke-width="1.5"/>
-                      <rect x="6" y="3" width="18" height="26" rx="2.5" fill="#1D1D22" stroke="#E5E7EB" stroke-width="1.5"/>
-                      <rect x="12" y="0" width="20" height="28" rx="2.5" fill="#141417" stroke="#FFFFFF" stroke-width="1.8"/>
-                      <circle cx="22" cy="14" r="6" fill="none" stroke="#FFFFFF" stroke-width="1.4"/>
-                      <line x1="16" y1="14" x2="28" y2="14" stroke="#FFFFFF" stroke-width="1.3"/>
-                      <circle cx="22" cy="14" r="2.2" fill="#FFFFFF"/>
-                    </g>
-                    <path d="M56 76 L63 68 L69 72 L64 82 Z" fill="#18181C" stroke="#E31B23" stroke-width="1.5"/>
-                    <polygon points="62,118 98,118 80,143" fill="#121214" stroke="#E31B23" stroke-width="3" stroke-linejoin="round"/>
-                    <polygon points="14,104 146,92 138,120 22,132" fill="#121214" stroke="#E31B23" stroke-width="3" stroke-linejoin="round"/>
-                    <text x="80" y="117" text-anchor="middle" fill="#FFFFFF" stroke="#9E0F15" stroke-width="0.9" font-family="Space Grotesk, Inter, sans-serif" font-weight="800" font-size="22" letter-spacing="1.2" transform="rotate(-4.8 80 117)">JESSY</text>
-                    <polygon points="34,126 126,117 122,135 38,144" fill="#9E0F15" stroke="#121214" stroke-width="2" stroke-linejoin="round"/>
-                    <text x="80" y="136" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="800" font-size="11" letter-spacing="1.5" transform="rotate(-4.8 80 136)">TCG SHOP</text>
-                  </svg>
+                  <span class="font-display font-extrabold text-sm text-[#E31B23]">JT</span>
                 </div>
               </div>
             </div>
@@ -527,21 +430,20 @@
           </div>
         </div>
 
-        <!-- Contacto Directo -->
         <div class="space-y-3">
           <h4 class="font-display font-bold text-sm text-white uppercase tracking-wider">Contacto Directo</h4>
           <ul class="space-y-2.5 text-xs text-neutral-400">
             <li class="flex items-center gap-2">
               <i class="fa-brands fa-whatsapp text-emerald-400 w-4"></i>
-              <span id="footer-phone-display" class="text-white font-semibold">+51 965 125 206</span>
+              <span class="text-white font-semibold">+51 965 125 206</span>
             </li>
-            <li class="flex items-center gap-2">
-              <i class="fa-solid fa-location-dot text-[#E31B23] w-4"></i>
-              <span>Lima, Perú (Envíos a nivel nacional)</span>
+            <li class="flex items-start gap-2">
+              <i class="fa-solid fa-location-dot text-[#E31B23] w-4 mt-0.5"></i>
+              <span>Jirón Castilla 679 Local 302, Magdalena del Mar, Lima (Envíos a todo el Perú)</span>
             </li>
             <li class="flex items-center gap-2">
               <i class="fa-regular fa-clock text-[#E31B23] w-4"></i>
-              <span>Lun - Sáb: 10:00 a.m. – 8:00 p.m.</span>
+              <span>Lun - Dom: 10:30 a.m. – 10:00 p.m.</span>
             </li>
           </ul>
           <button onclick="openDirectWhatsApp('Hola Jessy TCG SHOP! Quisiera hacer una consulta.')" class="mt-2 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#E31B23] hover:bg-[#9E0F15] text-white text-xs font-bold transition">
@@ -550,7 +452,6 @@
           </button>
         </div>
 
-        <!-- Redes Sociales y Enlaces -->
         <div class="space-y-3">
           <h4 class="font-display font-bold text-sm text-white uppercase tracking-wider">Redes y Navegación</h4>
           <div class="flex flex-wrap gap-3 text-xs text-neutral-400 pb-2">
@@ -592,11 +493,9 @@
     <span class="hidden sm:inline text-sm">WhatsApp: +51 965 125 206</span>
   </button>
 
-  <!-- CARRITO LATERAL (DRAWER) DE PEDIDO / CONSULTA -->
+  <!-- CARRITO LATERAL (DRAWER) DE PEDIDO -->
   <div id="cart-overlay" onclick="toggleCart(false)" class="fixed inset-0 bg-black/75 backdrop-blur-xs z-50 hidden transition-opacity"></div>
   <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-[#121214] border-l border-[#2A2A2E] z-50 transform translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
-    
-    <!-- Header Drawer -->
     <div class="p-5 border-b border-[#2A2A2E] flex items-center justify-between bg-[#1B1B1E]">
       <div class="flex items-center gap-2.5">
         <div class="w-9 h-9 rounded-xl bg-[#E31B23]/15 text-[#E31B23] flex items-center justify-center">
@@ -612,12 +511,8 @@
       </button>
     </div>
 
-    <!-- Lista de Productos en Carrito -->
-    <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3">
-      <!-- Renderizado dinámico -->
-    </div>
+    <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
 
-    <!-- Footer Drawer con Datos Opcionales + Botón WhatsApp -->
     <div class="p-5 border-t border-[#2A2A2E] bg-[#1B1B1E] space-y-4">
       <div class="grid grid-cols-2 gap-2.5">
         <div>
@@ -645,81 +540,17 @@
     </div>
   </aside>
 
-  <!-- MODAL DISCRETO DE CONFIGURACIÓN DE NÚMERO WHATSAPP PARA JESSY -->
-  <div id="config-modal" class="fixed inset-0 bg-black/80 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
-    <div class="bg-[#1B1B1E] border border-[#2A2A2E] rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl">
-      <div class="flex items-center justify-between">
-        <h3 class="font-display font-bold text-lg text-white flex items-center gap-2">
-          <i class="fa-brands fa-whatsapp text-emerald-400"></i> Configurar WhatsApp Tienda
-        </h3>
-        <button onclick="closeConfigModal()" class="text-neutral-400 hover:text-white p-1">
+  <!-- MODAL PARA VER FOTO AMPLIADA DEL PRODUCTO -->
+  <div id="photo-modal" onclick="if(event.target===this) closePhotoModal()" class="fixed inset-0 bg-black/85 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-[#1B1B1E] border border-[#2A2A2E] rounded-3xl max-w-lg w-full p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between gap-3">
+        <h3 id="photo-modal-title" class="font-display font-bold text-base sm:text-lg text-white truncate">Producto</h3>
+        <button type="button" onclick="closePhotoModal()" class="p-2 rounded-xl bg-[#121214] border border-[#2A2A2E] text-neutral-400 hover:text-white transition">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
-      <p class="text-xs text-neutral-300 leading-relaxed">
-        El número oficial de <strong class="text-white">Jessy TCG SHOP</strong> ya está configurado por defecto en <strong class="text-[#E31B23]">51965125206</strong> (+51 965 125 206). Puedes editarlo aquí si algún día cambias de línea.
-      </p>
-      <div>
-        <label for="wsp-number-input" class="block text-xs font-semibold text-neutral-400 mb-1.5">Número WhatsApp Business (solo números)</label>
-        <input type="text" id="wsp-number-input" placeholder="51965125206" class="w-full px-4 py-2.5 rounded-xl bg-[#121214] border border-[#2A2A2E] text-sm text-white focus:outline-none focus:border-[#E31B23]" />
-      </div>
-      <div class="flex justify-end gap-2.5 pt-2">
-        <button onclick="closeConfigModal()" class="px-4 py-2 rounded-xl bg-[#121214] border border-[#2A2A2E] text-neutral-300 text-xs font-semibold hover:text-white">Cancelar</button>
-        <button onclick="saveWhatsAppConfig()" class="px-4 py-2 rounded-xl bg-[#E31B23] text-white text-xs font-bold hover:bg-[#9E0F15]">Guardar Número</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL PARA VER FOTO AMPLIADA Y EDITAR FOTO DEL PRODUCTO -->
-  <div id="photo-modal" class="fixed inset-0 bg-black/85 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
-      <div id="photo-edit-controls" class="hidden space-y-2.5 pt-1 border-t border-[#2A2A2E]">
-        <label class="block text-xs font-semibold text-neutral-300">Editar foto de este producto (Modo Dueña)</label>
-        <div class="flex flex-col sm:flex-row gap-2">
-          <input
-            type="text"
-            id="photo-url-input"
-            placeholder="Pega enlace de imagen (https://...)"
-            class="flex-1 px-3.5 py-2 rounded-xl bg-[#121214] border border-[#2A2A2E] text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-[#E31B23]"
-          />
-          <button type="button" onclick="applyProductPhotoUrl()" class="px-3.5 py-2 rounded-xl bg-[#232327] hover:bg-[#E31B23] text-white text-xs font-bold transition">
-            Usar URL
-          </button>
-          <label for="product-photo-file-input" class="cursor-pointer px-3.5 py-2 rounded-xl bg-[#E31B23] hover:bg-[#9E0F15] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 transition">
-            <i class="fa-solid fa-camera"></i> Subir Foto
-          </label>
-          <input type="file" id="product-photo-file-input" accept="image/*" class="hidden" onchange="handleProductPhotoFile(event)" />
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL DE PIN PARA MODO DUEÑA -->
-  <div id="pin-modal" class="fixed inset-0 bg-black/85 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
-    <div class="bg-[#1B1B1E] border border-[#2A2A2E] rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-2xl">
-      <div class="flex items-center justify-between">
-        <h3 class="font-display font-bold text-lg text-white flex items-center gap-2">
-          <i class="fa-solid fa-shield-halved text-[#E31B23]"></i> Acceso Modo Dueña
-        </h3>
-        <button type="button" onclick="closePinModal()" class="text-neutral-400 hover:text-white p-1">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      </div>
-      <p class="text-xs text-neutral-400 leading-relaxed">
-        Ingresa tu PIN para editar precios, stock y fotos. (PIN inicial: <strong class="text-white">2026</strong> — puedes cambiarlo luego).
-      </p>
-      <div>
-        <label for="owner-pin-input" class="block text-xs font-semibold text-neutral-400 mb-1.5">PIN de Dueña</label>
-        <input
-          type="password"
-          id="owner-pin-input"
-          onkeydown="if(event.key==='Enter') verifyOwnerPin()"
-          placeholder="••••"
-          class="w-full px-4 py-2.5 rounded-xl bg-[#121214] border border-[#2A2A2E] text-sm text-white focus:outline-none focus:border-[#E31B23]"
-        />
-      </div>
-      <div class="flex justify-end gap-2.5 pt-2">
-        <button type="button" onclick="closePinModal()" class="px-4 py-2 rounded-xl bg-[#121214] border border-[#2A2A2E] text-neutral-300 text-xs font-semibold hover:text-white">Cancelar</button>
-        <button type="button" onclick="verifyOwnerPin()" class="px-4 py-2 rounded-xl bg-[#E31B23] text-white text-xs font-bold hover:bg-[#9E0F15]">Desbloquear</button>
+      <div class="rounded-2xl bg-[#121214] border border-[#2A2A2E] overflow-hidden flex items-center justify-center max-h-[65vh]">
+        <img id="photo-modal-img" src="" alt="Vista ampliada" class="w-full h-full object-contain max-h-[65vh]" />
       </div>
     </div>
   </div>
@@ -732,305 +563,143 @@
 
   <script>
     // =========================================================================
-    // DATOS DEL CATÁLOGO DE JESSY TCG SHOP (EDITABLE FÁCILMENTE)
+    // ENLACE OFICIAL DE GOOGLE SHEETS DE JESSY TCG SHOP
     // =========================================================================
-    const OFFICIAL_LOGO_SRC = 'Logo 1_3.jfif';
+    const GOOGLE_SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTBZMSaRoJp3UcMJXizn8UN8UFzDUbOY1hAYWhwtqOQvohjtoycFp2GI-4R0nR49rHAp_5XX8hWBnUP/pub?gid=0&single=true&output=csv';
 
-    const productsData = [
-      {
-        id: 'etb-surging-en',
-        name: 'Elite Trainer Box - Surging Sparks',
-        lang: 'EN',
-        price: 235.00,
-        stock: 8,
-        image: 'https://placehold.co/600x400/121214/E31B23?text=ETB+Surging+Sparks+(EN)'
-      },
-      {
-        id: 'booster-bundle-151-en',
-        name: 'Booster Bundle - Scarlet & Violet 151',
-        lang: 'EN',
-        price: 185.00,
-        stock: 3,
-        image: 'https://placehold.co/600x400/121214/E31B23?text=Booster+Bundle+151+(EN)'
-      },
-      {
-        id: 'sobre-escarlata-es-1',
-        name: 'Sobre Escarlata y Púrpura - Español',
-        lang: 'ES',
-        price: 22.00,
-        stock: 15,
-        image: 'https://placehold.co/600x400/121214/E31B23?text=Sobre+Escarlata+y+Purpura+(ES)'
-      },
-      {
-        id: 'sobre-llamas-obsidianas-es-2',
-        name: 'Sobre Llamas Obsidianas - Español',
-        lang: 'ES',
-        price: 22.00,
-        stock: 12,
-        image: 'https://placehold.co/600x400/121214/E31B23?text=Sobre+Llamas+Obsidianas+(ES)'
-      },
-      {
-        id: 'single-charizard-ex',
-        name: 'Charizard ex - Obsidian Flames',
-        lang: 'EN',
-        price: 68.00,
-        stock: 5,
-        image: 'https://placehold.co/600x400/121214/E31B23?text=Charizard+ex+(EN)'
-      },
-      {
-        id: 'single-pikachu-ir',
-        name: 'Pikachu Illustration Rare - 151',
-        lang: 'EN',
-        price: 115.00,
-        stock: 2,
-        image: 'https://placehold.co/600x400/121214/E31B23?text=Pikachu+IR+151+(EN)'
-      },
-      {
-        id: 'tin-paldea-es',
-        name: 'Lata Coleccionista Paldea Friends',
-        lang: 'ES',
-        price: 58.00,
-        stock: 6,
-        image: 'https://placehold.co/600x400/121214/E31B23?text=Lata+Paldea+Friends+(ES)'
-      },
-      {
-        id: 'sobre-chispas-fulgurantes-es',
-        name: 'Sobre Chispas Fulgurantes - Español',
-        lang: 'ES',
-        price: 24.00,
-        stock: 10,
-        image: 'https://placehold.co/600x400/121214/E31B23?text=Sobre+Chispas+Fulgurantes+(ES)'
-      }
-    ];
+    const STORE_WHATSAPP = '51965125206';
+    const OFFICIAL_LOGO_SRC = 'Logo 1.jfif';
 
-    // =========================================================================
-    // ESTADO DE LA APLICACIÓN (NÚMERO OFICIAL JESSY TCG SHOP: 51965125206)
-    // =========================================================================
-    const DEFAULT_WSP = '51965125206';
-    const OWNER_PIN = '2026';
-    let isOwnerMode = false;
-
-    let savedWsp = localStorage.getItem('jessy_tcg_wsp');
-    if (!savedWsp || savedWsp === '51999888777') {
-      savedWsp = DEFAULT_WSP;
-      localStorage.setItem('jessy_tcg_wsp', DEFAULT_WSP);
-    }
-    let storeWhatsApp = savedWsp;
+    let productsData = [];
     let cart = JSON.parse(localStorage.getItem('jessy_tcg_cart') || '[]');
     let activeLang = 'ALL';
-    let editingPhotoProductId = null;
 
-    // Cargar catálogo guardado (precios, stock y fotos editados por la dueña)
-    const savedCatalog = JSON.parse(localStorage.getItem('jessy_tcg_catalog') || 'null');
-    if (Array.isArray(savedCatalog)) {
-      savedCatalog.forEach(savedItem => {
-        const target = productsData.find(p => p.id === savedItem.id);
-        if (target) {
-          if (typeof savedItem.price === 'number' && !Number.isNaN(savedItem.price)) {
-            target.price = savedItem.price;
-          }
-          if (typeof savedItem.stock === 'number' && !Number.isNaN(savedItem.stock)) {
-            target.stock = Math.max(0, savedItem.stock);
-          }
-          if (typeof savedItem.image === 'string' && savedItem.image.trim() !== '') {
-            target.image = savedItem.image;
-          }
-        }
-      });
-    }
-
-    function persistCatalogState() {
-      try {
-        const snapshot = productsData.map(p => ({
-          id: p.id,
-          price: p.price,
-          stock: p.stock,
-          image: p.image
-        }));
-        localStorage.setItem('jessy_tcg_catalog', JSON.stringify(snapshot));
-      } catch (err) {
-        // Mantiene en memoria si excede cuota local
-      }
-    }
-
-    // =========================================================================
-    // MODO DUEÑA PROTEGIDO CON PIN (SOLO TÚ PUEDES EDITAR)
-    // =========================================================================
-    function toggleOwnerMode() {
-      if (isOwnerMode) {
-        isOwnerMode = false;
-        updateOwnerModeUI();
-        renderProducts();
-        showToast('Modo Dueña bloqueado');
-        return;
-      }
-      const modal = document.getElementById('pin-modal');
-      const input = document.getElementById('owner-pin-input');
-      input.value = '';
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      setTimeout(() => input.focus(), 50);
-    }
-
-    function closePinModal() {
-      const modal = document.getElementById('pin-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function verifyOwnerPin() {
-      const input = document.getElementById('owner-pin-input');
-      if (input && input.value.trim() === OWNER_PIN) {
-        isOwnerMode = true;
-        closePinModal();
-        updateOwnerModeUI();
-        renderProducts();
-        showToast('Modo Dueña activado: ya puedes editar precio, stock y fotos');
-      } else {
-        showToast('PIN incorrecto');
-      }
-    }
-
-    function updateOwnerModeUI() {
-      const label = document.getElementById('owner-mode-label');
-      const badge = document.getElementById('owner-status-badge');
-      const photoControls = document.getElementById('photo-edit-controls');
-      const logoControls = document.getElementById('owner-logo-controls');
-
-      if (label) {
-        label.textContent = isOwnerMode ? 'Salir Modo Dueña' : 'Modo Dueña';
-      }
-      if (badge) {
-        badge.classList.toggle('hidden', !isOwnerMode);
-      }
-      if (photoControls) {
-        photoControls.classList.toggle('hidden', !isOwnerMode);
-      }
-      if (logoControls) {
-        logoControls.classList.toggle('hidden', !isOwnerMode);
-      }
-    }
-
-    function updateProductField(productId, field, rawValue) {
-      if (!isOwnerMode) {
-        showToast('Solo la dueña puede editar productos');
-        return;
-      }
-      const product = productsData.find(p => p.id === productId);
-      if (!product) return;
-
-      if (field === 'price') {
-        const parsedPrice = parseFloat(rawValue);
-        if (Number.isNaN(parsedPrice) || parsedPrice < 0) return;
-        product.price = Number(parsedPrice.toFixed(2));
-      } else if (field === 'stock') {
-        const parsedStock = parseInt(rawValue, 10);
-        if (Number.isNaN(parsedStock) || parsedStock < 0) return;
-        product.stock = parsedStock;
-      }
-
-      persistCatalogState();
-      renderProducts();
-      showToast(`Actualizado: ${product.name}`);
-    }
-
-    // =========================================================================
-    // INICIALIZACIÓN Y GESTIÓN DEL LOGO (SUBIDA PROTEGIDA EN MODO DUEÑA)
-    // =========================================================================
     document.addEventListener('DOMContentLoaded', () => {
-      applyStoredOrOfficialLogo();
-      updatePhoneDisplay();
-      renderProducts();
+      applyOfficialLogo();
       updateCartUI();
+      loadCatalogFromSheet(false);
     });
 
-    function applyStoredOrOfficialLogo() {
-      const customLogo = localStorage.getItem('jessy_tcg_owner_logo');
-      const activeSrc = customLogo || OFFICIAL_LOGO_SRC;
+    // =========================================================================
+    // CONEXIÓN AUTOMÁTICA CON GOOGLE SHEETS (CSV)
+    // =========================================================================
+    async function loadCatalogFromSheet(manualRefresh) {
+      const statusEl = document.getElementById('sync-status');
+      if (statusEl) statusEl.textContent = '• Cargando catálogo...';
+
+      try {
+        const cacheBuster = (GOOGLE_SHEET_CSV_URL.includes('?') ? '&' : '?') + 't=' + Date.now();
+        const response = await fetch(GOOGLE_SHEET_CSV_URL + cacheBuster);
+        if (!response.ok) throw new Error('Error al leer Google Sheets');
+        const csvText = await response.text();
+        const parsed = parseCSVToProducts(csvText);
+
+        productsData = parsed;
+        renderProducts();
+        if (statusEl) statusEl.textContent = '• Sincronizado con Google Sheets';
+        if (manualRefresh) showToast('Catálogo actualizado desde Google Sheets');
+      } catch (error) {
+        if (statusEl) statusEl.textContent = '';
+        if (manualRefresh) showToast('No se pudo conectar con Google Sheets');
+      }
+    }
+
+    function parseCSVLine(line) {
+      const result = [];
+      let current = '';
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const char = line[i];
+        if (char === '"') {
+          if (inQuotes && line[i + 1] === '"') {
+            current += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (char === ',' && !inQuotes) {
+          result.push(current.trim());
+          current = '';
+        } else {
+          current += char;
+        }
+      }
+      result.push(current.trim());
+      return result;
+    }
+
+    function parseCSVToProducts(csvText) {
+      const lines = csvText.split(/\r?\n/).filter(l => l.trim() !== '');
+      if (lines.length < 2) return [];
+
+      const headers = parseCSVLine(lines[0]).map(h => h.toLowerCase());
+      const nameIdx = headers.indexOf('name');
+      const langIdx = headers.indexOf('lang');
+      const priceIdx = headers.indexOf('price');
+      const stockIdx = headers.indexOf('stock');
+      const imageIdx = headers.indexOf('image');
+
+      const items = [];
+      for (let i = 1; i < lines.length; i++) {
+        const cols = parseCSVLine(lines[i]);
+        const name = nameIdx >= 0 ? cols[nameIdx] : cols[0];
+        if (!name) continue;
+
+        const rawLang = (langIdx >= 0 ? cols[langIdx] : cols[1] || 'ES').toUpperCase();
+        const lang = rawLang.includes('EN') || rawLang.includes('ING') ? 'EN' : 'ES';
+        const price = parseFloat((priceIdx >= 0 ? cols[priceIdx] : cols[2] || '0').replace(/[^0-9.]/g, '')) || 0;
+        const stock = parseInt((stockIdx >= 0 ? cols[stockIdx] : cols[3] || '0').replace(/[^0-9]/g, ''), 10) || 0;
+        const rawImage = imageIdx >= 0 ? cols[imageIdx] : (cols[4] || '');
+        const image = rawImage && rawImage.startsWith('http')
+          ? rawImage
+          : `https://placehold.co/600x400/121214/E31B23?text=${encodeURIComponent(name)}`;
+
+        items.push({
+          id: 'sheet-prod-' + i,
+          name,
+          lang,
+          price,
+          stock,
+          image
+        });
+      }
+      return items;
+    }
+
+    // =========================================================================
+    // LOGO Y RENDERIZADO DEL CATÁLOGO
+    // =========================================================================
+    function applyOfficialLogo() {
       document.querySelectorAll('.store-logo-img').forEach(img => {
-        img.classList.remove('hidden');
-        img.src = activeSrc;
-        const fallback = img.parentElement ? img.parentElement.querySelector('.store-logo-fallback') : null;
-        if (fallback) {
-          fallback.classList.add('hidden');
-          fallback.classList.remove('flex');
-        }
+        img.src = OFFICIAL_LOGO_SRC;
       });
-    }
-
-    function handleOwnerLogoUpload(event) {
-      if (!isOwnerMode) {
-        showToast('Solo la dueña puede cambiar el logo');
-        event.target.value = '';
-        return;
-      }
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        try {
-          localStorage.setItem('jessy_tcg_owner_logo', e.target.result);
-        } catch (err) {
-          // Si supera el espacio del navegador, igual aplica en la sesión actual
-        }
-        applyStoredOrOfficialLogo();
-        showToast('Logo actualizado en Modo Dueña');
-      };
-      reader.readAsDataURL(file);
-      event.target.value = '';
-    }
-
-    function resetOfficialLogo() {
-      if (!isOwnerMode) {
-        showToast('Solo la dueña puede cambiar el logo');
-        return;
-      }
-      localStorage.removeItem('jessy_tcg_owner_logo');
-      applyStoredOrOfficialLogo();
-      showToast('Logo restaurado');
     }
 
     function handleLogoLoadError(imgEl) {
       if (!imgEl) return;
       imgEl.classList.add('hidden');
-      const parent = imgEl.parentElement;
-      const fallback = parent ? parent.querySelector('.store-logo-fallback') : null;
+      const fallback = imgEl.parentElement ? imgEl.parentElement.querySelector('.store-logo-fallback') : null;
       if (fallback) {
         fallback.classList.remove('hidden');
         fallback.classList.add('flex');
       }
     }
 
-    function updatePhoneDisplay() {
-      const el = document.getElementById('footer-phone-display');
-      if (el) {
-        el.textContent = '+' + storeWhatsApp.replace(/(\d{2})(\d{3})(\d{3})(\d{3})/, '$1 $2 $3 $4');
-      }
-    }
-
-    // =========================================================================
-    // RENDERIZADO Y FILTRADO DEL CATÁLOGO
-    // =========================================================================
     function renderProducts() {
       const grid = document.getElementById('products-grid');
       const emptyState = document.getElementById('empty-state');
       const countEl = document.getElementById('product-count');
       const searchInput = document.getElementById('search-input');
-
       if (!grid) return;
 
       const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
-
       const filtered = productsData.filter(item => {
         const matchesLang = activeLang === 'ALL' || item.lang === activeLang;
         const matchesQuery = item.name.toLowerCase().includes(query);
         return matchesLang && matchesQuery;
       });
 
-      if (countEl) {
-        countEl.textContent = filtered.length;
-      }
+      if (countEl) countEl.textContent = filtered.length;
 
       if (filtered.length === 0) {
         grid.innerHTML = '';
@@ -1051,84 +720,24 @@
             ? `<span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#E31B23]"><span class="w-1.5 h-1.5 rounded-full bg-[#E31B23] animate-pulse"></span>Últimas ${product.stock} unid.</span>`
             : `<span class="inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-400"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Stock: ${product.stock} unid.</span>`;
 
-        const photoEditBtn = isOwnerMode
-          ? `<button
-              type="button"
-              onclick="openPhotoModal('${product.id}')"
-              title="Editar foto del producto"
-              class="absolute bottom-2 right-2 px-2.5 py-1.5 rounded-xl bg-[#E31B23] hover:bg-[#9E0F15] text-white text-[11px] font-bold flex items-center gap-1.5 shadow transition"
-            >
-              <i class="fa-solid fa-pen-to-square"></i>
-              <span>Editar Foto</span>
-            </button>`
-          : '';
-
-        const ownerEditorBlock = isOwnerMode
-          ? `<div class="mt-3 p-3 rounded-2xl bg-[#121214] border border-[#E31B23]/50 space-y-2">
-              <p class="text-[10px] font-bold uppercase tracking-wider text-[#E31B23]">Editar Precio y Stock</p>
-              <div class="grid grid-cols-2 gap-2">
-                <div>
-                  <label class="block text-[10px] text-neutral-400 mb-0.5">Precio (S/)</label>
-                  <input
-                    type="number"
-                    step="0.50"
-                    min="0"
-                    value="${product.price.toFixed(2)}"
-                    onchange="updateProductField('${product.id}', 'price', this.value)"
-                    class="w-full px-2 py-1 rounded-lg bg-[#1B1B1E] border border-[#2A2A2E] text-xs text-white focus:outline-none focus:border-[#E31B23]"
-                  />
-                </div>
-                <div>
-                  <label class="block text-[10px] text-neutral-400 mb-0.5">Stock (Unid.)</label>
-                  <input
-                    type="number"
-                    step="1"
-                    min="0"
-                    value="${product.stock}"
-                    onchange="updateProductField('${product.id}', 'stock', this.value)"
-                    class="w-full px-2 py-1 rounded-lg bg-[#1B1B1E] border border-[#2A2A2E] text-xs text-white focus:outline-none focus:border-[#E31B23]"
-                  />
-                </div>
-              </div>
-            </div>`
-          : '';
-
         const actionButtons = isAgotado
-          ? `<button
-              type="button"
-              disabled
-              class="w-full py-2.5 px-3 rounded-xl bg-[#121214] border border-[#2A2A2E] text-neutral-500 font-bold text-xs cursor-not-allowed"
-            >
-              Sin stock por el momento
-            </button>`
+          ? `<button type="button" disabled class="w-full py-2.5 px-3 rounded-xl bg-[#121214] border border-[#2A2A2E] text-neutral-500 font-bold text-xs cursor-not-allowed">Sin stock por el momento</button>`
           : `<div class="grid grid-cols-5 gap-2">
-              <button
-                onclick="addToCart('${product.id}')"
-                class="col-span-3 py-2.5 px-3 rounded-xl bg-[#E31B23] hover:bg-[#9E0F15] text-white font-bold text-xs flex items-center justify-center gap-1.5 transition shadow-sm"
-              >
-                <i class="fa-solid fa-cart-plus"></i>
-                <span>Agregar</span>
+              <button onclick="addToCart('${product.id}')" class="col-span-3 py-2.5 px-3 rounded-xl bg-[#E31B23] hover:bg-[#9E0F15] text-white font-bold text-xs flex items-center justify-center gap-1.5 transition shadow-sm">
+                <i class="fa-solid fa-cart-plus"></i><span>Agregar</span>
               </button>
-              <button
-                onclick="inquireSingleProduct('${product.id}')"
-                title="Consultar este producto directo por WhatsApp"
-                class="col-span-2 py-2.5 px-2 rounded-xl bg-[#121214] hover:bg-emerald-500 text-white hover:text-[#121214] border border-[#2A2A2E] hover:border-emerald-500 font-bold text-xs flex items-center justify-center gap-1 transition"
-              >
-                <i class="fa-brands fa-whatsapp text-sm text-emerald-400 group-hover:text-current"></i>
-                <span>Pedir</span>
+              <button onclick="inquireSingleProduct('${product.id}')" title="Consultar por WhatsApp" class="col-span-2 py-2.5 px-2 rounded-xl bg-[#121214] hover:bg-emerald-500 text-white hover:text-[#121214] border border-[#2A2A2E] hover:border-emerald-500 font-bold text-xs flex items-center justify-center gap-1 transition">
+                <i class="fa-brands fa-whatsapp text-sm text-emerald-400 group-hover:text-current"></i><span>Pedir</span>
               </button>
             </div>`;
 
         return `
           <article class="group rounded-3xl bg-[#1B1B1E] border border-[#2A2A2E] hover:border-[#E31B23] p-5 flex flex-col justify-between transition-all duration-300 holo-glow">
             <div>
-              <!-- Idioma y Stock -->
               <div class="flex items-center justify-between gap-2 mb-3.5">
                 ${langBadge}
                 ${stockDot}
               </div>
-
-              <!-- Foto del Producto (Ver y Editar solo Dueña) -->
               <div class="relative h-44 rounded-2xl bg-[#121214] border border-[#2A2A2E] overflow-hidden mb-3.5">
                 <img
                   src="${product.image}"
@@ -1137,24 +746,16 @@
                   onerror="this.src='https://placehold.co/600x400/121214/E31B23?text=Foto+Producto'"
                   class="w-full h-full object-cover cursor-pointer group-hover:scale-105 transition-transform duration-300"
                 />
-                ${photoEditBtn}
               </div>
-
-              <!-- Nombre del Producto -->
               <h3 class="font-display font-bold text-base sm:text-lg text-white leading-snug group-hover:text-[#E31B23] transition">
                 ${product.name}
               </h3>
-
-              ${ownerEditorBlock}
             </div>
-
-            <!-- Precio y Botones -->
             <div class="pt-4 mt-4 border-t border-[#2A2A2E] space-y-3">
               <div class="flex items-baseline justify-between">
                 <span class="text-xs text-neutral-400">Precio:</span>
                 <span class="font-display font-extrabold text-xl text-white">S/ ${product.price.toFixed(2)}</span>
               </div>
-
               ${actionButtons}
             </div>
           </article>
@@ -1186,23 +787,12 @@
       renderProducts();
     }
 
-    // =========================================================================
-    // VER Y EDITAR FOTO DEL PRODUCTO
-    // =========================================================================
     function openPhotoModal(productId) {
       const product = productsData.find(p => p.id === productId);
       if (!product) return;
-      editingPhotoProductId = product.id;
-
+      document.getElementById('photo-modal-title').textContent = product.name;
+      document.getElementById('photo-modal-img').src = product.image;
       const modal = document.getElementById('photo-modal');
-      const titleEl = document.getElementById('photo-modal-title');
-      const imgEl = document.getElementById('photo-modal-img');
-      const urlInput = document.getElementById('photo-url-input');
-
-      titleEl.textContent = product.name;
-      imgEl.src = product.image;
-      urlInput.value = product.image.startsWith('data:') ? '' : product.image;
-
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     }
@@ -1211,62 +801,17 @@
       const modal = document.getElementById('photo-modal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
-      editingPhotoProductId = null;
-    }
-
-    function saveProductPhoto(newSrc) {
-      if (!isOwnerMode) {
-        showToast('Solo la dueña puede cambiar la foto');
-        return;
-      }
-      if (!editingPhotoProductId || !newSrc) return;
-      const product = productsData.find(p => p.id === editingPhotoProductId);
-      if (!product) return;
-
-      product.image = newSrc;
-      document.getElementById('photo-modal-img').src = newSrc;
-
-      persistCatalogState();
-      renderProducts();
-      showToast('Foto del producto actualizada');
-    }
-
-    function applyProductPhotoUrl() {
-      const urlInput = document.getElementById('photo-url-input');
-      const trimmed = urlInput ? urlInput.value.trim() : '';
-      if (!trimmed) {
-        showToast('Ingresa un enlace de imagen válido');
-        return;
-      }
-      saveProductPhoto(trimmed);
-    }
-
-    function handleProductPhotoFile(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        saveProductPhoto(e.target.result);
-      };
-      reader.readAsDataURL(file);
-      event.target.value = '';
     }
 
     // =========================================================================
-    // LÓGICA DEL CARRITO DE CONSULTA Y WHATSAPP
+    // CARRITO Y WHATSAPP
     // =========================================================================
     function addToCart(productId) {
       const product = productsData.find(p => p.id === productId);
-      if (!product) return;
-      if (product.stock <= 0) {
-        showToast('Producto sin stock disponible');
-        return;
-      }
+      if (!product || product.stock <= 0) return;
 
       const existing = cart.find(item => item.id === productId);
-      const currentQty = existing ? existing.qty : 0;
-      if (currentQty + 1 > product.stock) {
+      if ((existing ? existing.qty : 0) + 1 > product.stock) {
         showToast(`Solo quedan ${product.stock} unidades disponibles`);
         return;
       }
@@ -1274,15 +819,8 @@
       if (existing) {
         existing.qty += 1;
       } else {
-        cart.push({
-          id: product.id,
-          name: product.name,
-          lang: product.lang,
-          price: product.price,
-          qty: 1
-        });
+        cart.push({ id: product.id, name: product.name, lang: product.lang, price: product.price, qty: 1 });
       }
-
       saveCart();
       updateCartUI();
       showToast(`"${product.name}" agregado a tu pedido`);
@@ -1298,11 +836,8 @@
         showToast(`Máximo disponible: ${product.stock} unidades`);
         return;
       }
-
       item.qty = nextQty;
-      if (item.qty <= 0) {
-        cart = cart.filter(i => i.id !== productId);
-      }
+      if (item.qty <= 0) cart = cart.filter(i => i.id !== productId);
       saveCart();
       updateCartUI();
     }
@@ -1335,12 +870,8 @@
               <i class="fa-solid fa-bag-shopping"></i>
             </div>
             <h4 class="font-display font-bold text-base text-white">Tu lista de pedido está vacía</h4>
-            <p class="text-xs text-neutral-400 max-w-xs">
-              Agrega productos desde el catálogo para armar tu consulta y enviarla lista a nuestro WhatsApp.
-            </p>
-            <button onclick="toggleCart(false)" class="mt-2 px-4 py-2 rounded-xl bg-[#E31B23] text-white font-bold text-xs">
-              Explorar Catálogo
-            </button>
+            <p class="text-xs text-neutral-400 max-w-xs">Agrega productos desde el catálogo para armar tu consulta y enviarla lista a nuestro WhatsApp.</p>
+            <button onclick="toggleCart(false)" class="mt-2 px-4 py-2 rounded-xl bg-[#E31B23] text-white font-bold text-xs">Explorar Catálogo</button>
           </div>
         `;
         return;
@@ -1355,12 +886,11 @@
             </div>
             <p class="text-xs text-white font-semibold">S/ ${(item.price * item.qty).toFixed(2)} <span class="text-[11px] text-neutral-400 font-normal">(S/ ${item.price.toFixed(2)} c/u)</span></p>
           </div>
-
           <div class="flex items-center gap-1.5 shrink-0">
-            <button onclick="changeQty('${item.id}', -1)" aria-label="Disminuir cantidad" class="w-7 h-7 rounded-lg bg-[#121214] border border-[#2A2A2E] hover:border-[#E31B23] text-white text-xs font-bold flex items-center justify-center">-</button>
+            <button onclick="changeQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-[#121214] border border-[#2A2A2E] hover:border-[#E31B23] text-white text-xs font-bold flex items-center justify-center">-</button>
             <span class="w-6 text-center text-xs font-bold text-white">${item.qty}</span>
-            <button onclick="changeQty('${item.id}', 1)" aria-label="Aumentar cantidad" class="w-7 h-7 rounded-lg bg-[#121214] border border-[#2A2A2E] hover:border-[#E31B23] text-white text-xs font-bold flex items-center justify-center">+</button>
-            <button onclick="removeFromCart('${item.id}')" aria-label="Eliminar producto" class="ml-1 w-7 h-7 rounded-lg bg-[#E31B23]/15 hover:bg-[#E31B23] text-[#E31B23] hover:text-white text-xs flex items-center justify-center transition">
+            <button onclick="changeQty('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-[#121214] border border-[#2A2A2E] hover:border-[#E31B23] text-white text-xs font-bold flex items-center justify-center">+</button>
+            <button onclick="removeFromCart('${item.id}')" class="ml-1 w-7 h-7 rounded-lg bg-[#E31B23]/15 hover:bg-[#E31B23] text-[#E31B23] hover:text-white text-xs flex items-center justify-center transition">
               <i class="fa-solid fa-trash-can"></i>
             </button>
           </div>
@@ -1371,7 +901,6 @@
     function inquireSingleProduct(productId) {
       const product = productsData.find(p => p.id === productId);
       if (!product) return;
-
       const msg = `Hola *Jessy TCG SHOP*! 👋 Quisiera consultar disponibilidad y coordinar pedido de:\n\n• *${product.name}* (${product.lang}) - S/ ${product.price.toFixed(2)}\n\n¿Lo tienen disponible para entrega/envío?`;
       openDirectWhatsApp(msg);
     }
@@ -1381,7 +910,6 @@
         showToast('Agrega al menos un producto a tu lista primero');
         return;
       }
-
       const customerName = document.getElementById('customer-name').value.trim();
       const customerDistrict = document.getElementById('customer-district').value.trim();
       const subtotal = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
@@ -1390,56 +918,34 @@
         `Hola *Jessy TCG SHOP*! 👋 Vengo de su página web y quisiera confirmar stock y realizar este pedido:`,
         ``
       ];
-
       cart.forEach(item => {
         lines.push(`• ${item.qty}x *${item.name}* [${item.lang}] — S/ ${(item.price * item.qty).toFixed(2)}`);
       });
-
       lines.push(``);
       lines.push(`💰 *Subtotal estimado:* S/ ${subtotal.toFixed(2)}`);
-
       if (customerName) lines.push(`👤 *Nombre:* ${customerName}`);
       if (customerDistrict) lines.push(`📍 *Distrito / Ciudad:* ${customerDistrict}`);
-
       lines.push(``);
       lines.push(`¿Me confirman disponibilidad, costo de envío y datos de pago (Yape/Plin/Transferencia)? ¡Gracias!`);
 
-      // Descontar stock automáticamente al confirmar el envío del pedido y actualizar la página
-      cart.forEach(orderedItem => {
-        const prod = productsData.find(p => p.id === orderedItem.id);
-        if (prod) {
-          prod.stock = Math.max(0, prod.stock - orderedItem.qty);
-        }
-      });
-
       cart = [];
       saveCart();
-      persistCatalogState();
       updateCartUI();
-      renderProducts();
       toggleCart(false);
-
       openDirectWhatsApp(lines.join('\n'));
-      showToast('Pedido enviado y stock actualizado en la página');
     }
 
     function openDirectWhatsApp(messageText) {
-      const cleanPhone = storeWhatsApp.replace(/\D/g, '');
-      const url = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(messageText)}`;
+      const url = `https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent(messageText)}`;
       window.open(url, '_blank', 'noopener,noreferrer');
     }
 
-    // =========================================================================
-    // CONTROLES DE UI (DRAWER, MENÚ MÓVIL, MODAL CONFIG, TOAST)
-    // =========================================================================
     function toggleAboutSection(show) {
       const section = document.getElementById('quienes-somos');
       if (!section) return;
       const shouldShow = typeof show === 'boolean' ? show : section.classList.contains('hidden');
       section.classList.toggle('hidden', !shouldShow);
-      if (shouldShow) {
-        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
+      if (shouldShow) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     function toggleCart(open) {
@@ -1455,43 +961,13 @@
     }
 
     function toggleMobileMenu() {
-      const menu = document.getElementById('mobile-menu');
-      menu.classList.toggle('hidden');
-    }
-
-    function openConfigModal() {
-      const modal = document.getElementById('config-modal');
-      const input = document.getElementById('wsp-number-input');
-      input.value = storeWhatsApp;
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeConfigModal() {
-      const modal = document.getElementById('config-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function saveWhatsAppConfig() {
-      const input = document.getElementById('wsp-number-input');
-      const cleaned = input.value.replace(/\D/g, '');
-      if (cleaned.length < 9) {
-        showToast('Ingresa un número de WhatsApp válido');
-        return;
-      }
-      storeWhatsApp = cleaned;
-      localStorage.setItem('jessy_tcg_wsp', cleaned);
-      updatePhoneDisplay();
-      closeConfigModal();
-      showToast('Número de WhatsApp actualizado');
+      document.getElementById('mobile-menu').classList.toggle('hidden');
     }
 
     let toastTimeout = null;
     function showToast(message) {
       const toast = document.getElementById('toast');
-      const msgEl = document.getElementById('toast-message');
-      msgEl.textContent = message;
+      document.getElementById('toast-message').textContent = message;
       toast.classList.remove('hidden');
       toast.classList.add('flex');
       if (toastTimeout) clearTimeout(toastTimeout);
