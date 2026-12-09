@@ -596,7 +596,7 @@
 
         productsData = parsed;
         renderProducts();
-        if (statusEl) statusEl.textContent = '• Sincronizado con Google Sheets';
+        if (statusEl) statusEl.textContent = '• Stock en tiempo real';
         if (manualRefresh) showToast('Catálogo actualizado desde Google Sheets');
       } catch (error) {
         if (statusEl) statusEl.textContent = '';
